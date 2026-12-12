@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline';" />
+  <title>An Khang Care — Thiết bị &amp; Đồ dùng chăm sóc người cao tuổi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">AK</span>
+        <span class="brand-name">An Khang Care</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="index.html#categories">Danh mục</a></li>
+        <li><a href="products.html">Sản phẩm</a></li>
+        <li><a href="index.html#insights">Cẩm nang</a></li>
+        <li><a href="about.html">Về chúng tôi</a></li>
+        <li><a href="careers.html">Tuyển dụng</a></li>
+        <li><a href="admin.html" style="color: var(--gold);">Quản trị</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="openCartBtn" aria-label="Mở giỏ hàng">
+          <span>Giỏ hàng</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="btn-outline-light" id="openConsultBtn">Tư vấn ngay</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <img src="images/hero-elderly.jpg" alt="Người cao tuổi sống khỏe và hạnh phúc" class="hero-bg" />
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <span class="eyebrow">CHĂM SÓC NGƯỜI CAO TUỔI TẬN TÂM</span>
+      <h1 class="hero-title">Sống khỏe<br /><em>trọn vẹn mỗi ngày.</em></h1>
+      <p class="hero-subtitle">
+        Tuyển chọn thiết bị y tế gia đình, xe lăn siêu nhẹ, giường chăm sóc và vật dụng an toàn đạt chuẩn quốc tế — giúp ông bà an tâm, con cháu vững lòng.
+      </p>
+      <a href="#products" class="btn-gold">Khám phá sản phẩm &rarr;</a>
+    </div>
+  </section>
+
+  <!-- Trust / USP Strip (meta.vn comprehensive style in An Khang palette) -->
+  <section style="background: var(--teal-mid); color: var(--white); padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.1);">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; text-align: center; font-size: 0.88rem;">
+      <div><strong style="color: var(--gold);">&#10003; Hàng chính hãng 100%</strong><br /><span style="opacity:0.82;">Đạt chuẩn y tế gia đình</span></div>
+      <div><strong style="color: var(--gold);">&#128666; Giao nhanh 24h</strong><br /><span style="opacity:0.82;">Lắp đặt tận nhà miễn phí</span></div>
+      <div><strong style="color: var(--gold);">&#128737; Bảo hành 12–36 tháng</strong><br /><span style="opacity:0.82;">Đổi mới trong 30 ngày</span></div>
+      <div><strong style="color: var(--gold);">&#9742; Điều dưỡng tư vấn 24/7</strong><br /><span style="opacity:0.82;">Hotline 1900 6868</span></div>
+    </div>
+  </section>
+
+  <!-- Categories Section (Mekatrip 3x2 grid) -->
+  <section class="categories-section" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow eyebrow--muted">DANH MỤC CHUYÊN BIỆT</span>
+          <h2 class="section-title">Giải pháp chăm sóc<br /><em>cho từng nhu cầu.</em></h2>
+        </div>
+        <p class="section-desc">
+          Mỗi sản phẩm đều được kiểm định kỹ lưỡng về độ an toàn, tính tiện dụng và sự thoải mái tối đa cho người lớn tuổi.
+        </p>
+      </div>
+
+      <div class="categories-grid" id="categoriesGrid">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Product Catalog -->
+  <section class="products-section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow eyebrow--muted">SẢN PHẨM CHÍNH HÃNG</span>
+          <h2 class="section-title">Thiết bị &amp; Đồ dùng<br /><em>được tin dùng nhất.</em></h2>
+        </div>
+        <p class="section-desc">
+          Bảo hành chính hãng 12–36 tháng, giao hàng tận nhà và hướng dẫn sử dụng chi tiết.
+        </p>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="filter-pills" id="filterPills">
+          <!-- Rendered by app.js -->
+        </div>
+        <div class="search-box">
+          <span class="search-icon">&#128269;</span>
+          <input type="text" id="searchInput" placeholder="Tìm xe lăn, máy đo huyết áp..." />
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Care Insights Section (Sage green band) -->
+  <section class="insights-section" id="insights">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow eyebrow--muted">CẨM NANG CHĂM SÓC</span>
+          <h2 class="section-title">Kiến thức hữu ích<br /><em>cho gia đình Việt.</em></h2>
+        </div>
+        <p class="section-desc">
+          Chia sẻ từ các chuyên gia vật lý trị liệu và điều dưỡng về cách chăm sóc sức khỏe, phòng ngừa té ngã tại nhà.
+        </p>
+      </div>
+
+      <div class="insights-grid" id="insightsGrid">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Pre-footer CTA Band -->
+  <section class="cta-band" id="contact">
+    <div class="container">
+      <span class="eyebrow">LUÔN ĐỒNG HÀNH CÙNG GIA ĐÌNH BẠN</span>
+      <h2>Cần tư vấn chọn thiết bị phù hợp?</h2>
+      <button class="btn-gold" id="ctaConsultBtn">Nhận tư vấn miễn phí &rarr;</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: #fff; font-family: var(--font-serif); font-size: 1.15rem;">An Khang Care</strong>
+        <p style="margin-top: 4px; opacity: 0.75;">Chăm sóc người cao tuổi bằng sự tử tế và chuẩn mực.</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:hotline@ankhangcare.vn">hotline@ankhangcare.vn</a>
+        <a href="tel:19006868">1900 6868</a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+      <div>&copy; 2026 An Khang Care</div>
+    </div>
+  </footer>
+
+  <!-- Floating Contact Dock -->
+  <div class="floating-dock">
+    <a href="tel:19006868" class="dock-btn" title="Gọi Hotline 1900 6868">&#9742;</a>
+    <button class="dock-btn" id="dockConsultBtn" title="Tư vấn nhanh">&#9993;</button>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeDetailModal">&times;</button>
+      <div class="detail-grid" id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- Consultation Modal -->
+  <div class="modal-backdrop" id="consultModal">
+    <div class="modal-card" style="max-width: 480px; padding: 32px;">
+      <button class="modal-close" id="closeConsultModal">&times;</button>
+      <span class="eyebrow eyebrow--muted">TƯ VẤN CHUYÊN SÂU</span>
+      <h3 class="section-title" style="font-size: 1.75rem; margin-bottom: 12px;">Để lại thông tin liên hệ</h3>
+      <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 20px;">
+        Chuyên viên điều dưỡng sẽ gọi lại trong vòng 15 phút để tư vấn thiết bị phù hợp nhất với thể trạng của ông bà.
+      </p>
+      <form id="consultForm" style="display: flex; flex-direction: column; gap: 14px;">
+        <input type="text" required placeholder="Họ và tên của bạn" style="padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border-light); font-family: inherit;" />
+        <input type="tel" required placeholder="Số điện thoại liên hệ" style="padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border-light); font-family: inherit;" />
+        <textarea rows="3" placeholder="Nhu cầu cần tư vấn (VD: xe lăn gấp gọn, giường y tế...)" style="padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border-light); font-family: inherit;"></textarea>
+        <button type="submit" class="btn-gold" style="justify-content: center;">Gửi yêu cầu tư vấn</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer">
+    <div class="cart-drawer">
+      <div class="drawer-header">
+        <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--teal-deep);">Giỏ hàng của bạn</h3>
+        <button id="closeCartBtn" style="font-size: 1.5rem; color: var(--text-muted);">&times;</button>
+      </div>
+      <div class="drawer-items" id="cartItems"></div>
+      <div class="drawer-footer">
+        <div class="cart-total-row">
+          <span>Tổng cộng:</span>
+          <span id="cartTotal">0 đ</span>
+        </div>
+        <button class="btn-gold" id="checkoutBtn" style="width: 100%; justify-content: center;">Đặt hàng ngay &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

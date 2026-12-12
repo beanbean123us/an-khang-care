@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh mục sản phẩm — An Khang Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">AK</span>
+        <span class="brand-name">An Khang Care</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="index.html#categories">Danh mục</a></li>
+        <li><a href="products.html" style="color: var(--gold); opacity: 1;">Sản phẩm</a></li>
+        <li><a href="index.html#insights">Cẩm nang</a></li>
+        <li><a href="about.html">Về chúng tôi</a></li>
+        <li><a href="careers.html">Tuyển dụng</a></li>
+        <li><a href="admin.html" style="color: var(--gold);">Quản trị</a></li>
+      </ul>
+      <div class="header-actions">
+        <button class="cart-btn" id="openCartBtn"><span>Giỏ hàng</span><span class="cart-badge" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero" style="padding: 116px 0 48px;">
+    <div class="container">
+      <span class="eyebrow">CỬA HÀNG CHÍNH HÃNG</span>
+      <h1 class="section-title">Thiết bị &amp; Đồ dùng <em>Người cao tuổi</em></h1>
+      <p>Đầy đủ thông số kỹ thuật, giá niêm yết minh bạch, bảo hành chính hãng 12–36 tháng tận nhà.</p>
+    </div>
+  </section>
+
+  <section class="products-section" style="padding: 40px 0 80px;">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Trang chủ</a> <span>/</span>
+        <strong>Tất cả sản phẩm</strong>
+      </div>
+
+      <div class="shop-layout">
+        <!-- Left Sidebar Filters (meta.vn style) -->
+        <aside class="shop-sidebar">
+          <div class="filter-group">
+            <h4>Tìm kiếm</h4>
+            <div class="search-box" style="min-width: 100%;">
+              <span class="search-icon">&#128269;</span>
+              <input type="text" id="searchInput" placeholder="Tên sản phẩm..." />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Danh mục sản phẩm</h4>
+            <div id="sidebarCats"></div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Khoảng giá</h4>
+            <label class="filter-check"><input type="radio" name="priceRange" value="all" checked onchange="setPriceRange('all')" /> Tất cả mức giá</label>
+            <label class="filter-check"><input type="radio" name="priceRange" value="under1" onchange="setPriceRange('under1')" /> Dưới 1 triệu</label>
+            <label class="filter-check"><input type="radio" name="priceRange" value="1to5" onchange="setPriceRange('1to5')" /> 1 triệu – 5 triệu</label>
+            <label class="filter-check"><input type="radio" name="priceRange" value="over5" onchange="setPriceRange('over5')" /> Trên 5 triệu</label>
+          </div>
+        </aside>
+
+        <!-- Main Product Area -->
+        <div>
+          <div class="sort-bar">
+            <div style="font-size: 0.9rem; color: var(--text-muted);">
+              Hiển thị <strong id="resultCount" style="color: var(--teal-deep);">0</strong> sản phẩm
+            </div>
+            <div class="sort-options">
+              <span style="font-size: 0.82rem; color: var(--text-muted);">Sắp xếp:</span>
+              <button class="sort-btn active" onclick="setSort('popular', this)">Bán chạy</button>
+              <button class="sort-btn" onclick="setSort('price-asc', this)">Giá thấp &rarr; cao</button>
+              <button class="sort-btn" onclick="setSort('price-desc', this)">Giá cao &rarr; thấp</button>
+            </div>
+          </div>
+
+          <div class="products-grid" id="productsGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong style="color:#fff;">An Khang Care</strong> — Dương Nội, Hà Nội.</div>
+      <div class="footer-links">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+      <div>&copy; 2026 An Khang Care</div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeDetailModal">&times;</button>
+      <div class="detail-grid" id="detailContent"></div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="cartDrawer">
+    <div class="cart-drawer">
+      <div class="drawer-header">
+        <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--teal-deep);">Giỏ hàng của bạn</h3>
+        <button id="closeCartBtn" style="font-size: 1.5rem;">&times;</button>
+      </div>
+      <div class="drawer-items" id="cartItems"></div>
+      <div class="drawer-footer">
+        <div class="cart-total-row"><span>Tổng cộng:</span><span id="cartTotal">0 đ</span></div>
+        <button class="btn-gold" id="checkoutBtn" style="width: 100%; justify-content: center;">Đặt hàng ngay &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="store.js"></script>
+  <script>
+    const CATEGORIES = AKStore.getCategories();
+    const PRODUCTS = AKStore.getProducts();
+    let activeCategory = 'all';
+    let priceRange = 'all';
+    let sortBy = 'popular';
+    let searchQuery = '';
+    let cart = [];
+
+    function renderSidebarCats() {
+      const all = [{ id: 'all', name: 'Tất cả sản phẩm' }, ...CATEGORIES];
+      document.getElementById('sidebarCats').innerHTML = all.map(c => `
+        <label class="filter-check">
+          <input type="radio" name="catFilter" ${activeCategory === c.id ? 'checked' : ''} onchange="setCategory('${c.id}')" />
+          <span>${c.name}</span>
+        </label>
+      `).join('');
+    }
+
+    function renderProducts() {
+      let list = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === 'all' || p.category === activeCategory;
+        const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.desc.toLowerCase().includes(searchQuery.toLowerCase());
+        let matchPrice = true;
+        if (priceRange === 'under1') matchPrice = p.price < 1000000;
+        else if (priceRange === '1to5') matchPrice = p.price >= 1000000 && p.price <= 5000000;
+        else if (priceRange === 'over5') matchPrice = p.price > 5000000;
+        return matchCat && matchSearch && matchPrice;
+      });
+
+      if (sortBy === 'popular') list.sort((a, b) => (b.sold || 0) - (a.sold || 0));
+      else if (sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (sortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
+
+      document.getElementById('resultCount').textContent = list.length;
+      document.getElementById('productsGrid').innerHTML = list.length ? list.map(p => {
+        const discount = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+        return `
+        <article class="product-card">
+          <div class="product-thumb">
+            <img src="${p.image}" alt="${p.name}" />
+            ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+          </div>
+          <div class="product-body">
+            <div class="product-meta-row">
+              <span class="product-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span>Đã bán ${p.sold || 0}</span>
+            </div>
+            <h3 class="product-title">${p.name}</h3>
+            <p class="product-desc">${p.desc}</p>
+            <div class="product-price-row">
+              <span class="product-price">${AKStore.formatVND(p.price)}</span>
+              ${p.oldPrice ? `<span class="product-old-price">${AKStore.formatVND(p.oldPrice)}</span>` : ''}
+              ${discount > 0 ? `<span class="discount-tag">-${discount}%</span>` : ''}
+            </div>
+            <div class="product-actions">
+              <button class="btn-detail" onclick="openDetail(${p.id})">Xem chi tiết</button>
+              <button class="btn-add-cart" onclick="addToCart(${p.id})">Thêm vào giỏ</button>
+            </div>
+          </div>
+        </article>`;
+      }).join('') : '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:40px 0;">Không tìm thấy sản phẩm phù hợp.</p>';
+    }
+
+    window.setCategory = (id) => { activeCategory = id; renderProducts(); };
+    window.setPriceRange = (r) => { priceRange = r; renderProducts(); };
+    window.setSort = (s, btn) => {
+      sortBy = s;
+      document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts();
+    };
+    document.getElementById('searchInput').addEventListener('input', e => { searchQuery = e.target.value; renderProducts(); });
+
+    window.openDetail = (id) => {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('detailContent').innerHTML = `
+        <div class="detail-img"><img src="${p.image}" alt="${p.name}" /></div>
+        <div class="detail-info">
+          <span class="eyebrow eyebrow--muted">${p.categoryLabel || p.category}</span>
+          <h2 class="section-title" style="font-size:1.7rem;margin-bottom:10px;">${p.name}</h2>
+          <div class="product-price-row"><span class="product-price" style="font-size:1.45rem;">${AKStore.formatVND(p.price)}</span></div>
+          <p style="font-size:0.94rem;color:var(--text-muted);">${p.desc}</p>
+          <ul class="detail-specs">${(p.specs || []).map(s => `<li>${s}</li>`).join('')}</ul>
+          <button class="btn-gold" style="width:100%;justify-content:center;" onclick="addToCart(${p.id});document.getElementById('detailModal').classList.remove('open');">Thêm vào giỏ hàng &rarr;</button>
+        </div>`;
+      document.getElementById('detailModal').classList.add('open');
+    };
+    document.getElementById('closeDetailModal').onclick = () => document.getElementById('detailModal').classList.remove('open');
+
+    window.addToCart = (id) => {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const ex = cart.find(c => c.id === id);
+      if (ex) ex.qty++; else cart.push({ ...p, qty: 1 });
+      updateCart();
+      document.getElementById('cartDrawer').classList.add('open');
+    };
+    window.updateQty = (id, d) => {
+      const it = cart.find(c => c.id === id);
+      if (!it) return;
+      it.qty += d;
+      if (it.qty <= 0) cart = cart.filter(c => c.id !== id);
+      updateCart();
+    };
+    function updateCart() {
+      document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartTotal').textContent = AKStore.formatVND(cart.reduce((s, i) => s + i.price * i.qty, 0));
+      document.getElementById('cartItems').innerHTML = cart.length ? cart.map(i => `
+        <div class="cart-item"><img src="${i.image}" alt="${i.name}" /><div class="cart-item-info">
+          <div style="font-weight:600;font-size:0.92rem;">${i.name}</div>
+          <div style="font-size:0.85rem;color:var(--text-muted);">${AKStore.formatVND(i.price)}</div>
+          <div class="cart-qty"><button onclick="updateQty(${i.id},-1)">-</button><span>${i.qty}</span><button onclick="updateQty(${i.id},1)">+</button></div>
+        </div></div>`).join('') : '<p style="text-align:center;color:var(--text-muted);padding:40px 0;">Giỏ hàng đang trống.</p>';
+    }
+    document.getElementById('openCartBtn').onclick = () => document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('closeCartBtn').onclick = () => document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('checkoutBtn').onclick = () => {
+      if (!cart.length) return alert('Giỏ hàng đang trống.');
+      alert('Đặt hàng thành công! An Khang Care sẽ liên hệ xác nhận trong 15 phút.');
+      cart = []; updateCart(); document.getElementById('cartDrawer').classList.remove('open');
+    };
+
+    renderSidebarCats(); renderProducts(); updateCart();
+  </script>
+</body>
+</html>

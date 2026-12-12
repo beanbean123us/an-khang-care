@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuyển dụng — An Khang Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">AK</span>
+        <span class="brand-name">An Khang Care</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="index.html#categories">Danh mục</a></li>
+        <li><a href="products.html">Sản phẩm</a></li>
+        <li><a href="index.html#insights">Cẩm nang</a></li>
+        <li><a href="about.html">Về chúng tôi</a></li>
+        <li><a href="careers.html" style="color: var(--gold); opacity: 1;">Tuyển dụng</a></li>
+        <li><a href="admin.html" style="color: var(--gold);">Quản trị</a></li>
+      </ul>
+      <div class="header-actions">
+        <a href="#jobs" class="btn-outline-light">Vị trí đang mở</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">CƠ HỘI NGHỀ NGHIỆP</span>
+      <h1 class="section-title">Gia nhập đội ngũ <em>An Khang Care</em></h1>
+      <p>Cùng chúng tôi mang đến giải pháp chăm sóc sức khỏe chuẩn mực và nhân văn cho người cao tuổi Việt Nam.</p>
+    </div>
+  </section>
+
+  <section class="page-section" id="jobs">
+    <div class="container">
+      <span class="eyebrow eyebrow--muted">VỊ TRÍ ĐANG TUYỂN</span>
+      <h2 class="section-title" style="margin-bottom: 32px;">Tìm kiếm <em>đồng đội</em></h2>
+
+      <div class="jobs-list">
+        <div class="job-card">
+          <div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--teal-deep);">Chuyên viên Điều dưỡng Tư vấn</h3>
+            <div class="job-meta">
+              <span>&#128205; TP. Hồ Chí Minh / Hà Nội</span>
+              <span>&#128188; Toàn thời gian</span>
+              <span>&#128176; 14 – 20 triệu</span>
+            </div>
+          </div>
+          <button class="btn-gold" onclick="applyJob('Chuyên viên Điều dưỡng Tư vấn')">Ứng tuyển ngay &rarr;</button>
+        </div>
+
+        <div class="job-card">
+          <div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--teal-deep);">Kỹ thuật viên Lắp đặt &amp; Bảo trì Thiết bị Y tế</h3>
+            <div class="job-meta">
+              <span>&#128205; TP. Hồ Chí Minh</span>
+              <span>&#128188; Toàn thời gian</span>
+              <span>&#128176; 12 – 18 triệu</span>
+            </div>
+          </div>
+          <button class="btn-gold" onclick="applyJob('Kỹ thuật viên Lắp đặt & Bảo trì Thiết bị Y tế')">Ứng tuyển ngay &rarr;</button>
+        </div>
+
+        <div class="job-card">
+          <div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--teal-deep);">Nhân viên Chăm sóc Khách hàng</h3>
+            <div class="job-meta">
+              <span>&#128205; Làm việc linh hoạt</span>
+              <span>&#128188; Toàn thời gian</span>
+              <span>&#128176; 10 – 15 triệu</span>
+            </div>
+          </div>
+          <button class="btn-gold" onclick="applyJob('Nhân viên Chăm sóc Khách hàng')">Ứng tuyển ngay &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong style="color:#fff;">An Khang Care</strong> — Dương Nội, Hà Nội.</div>
+      <div class="footer-links">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+      <div>&copy; 2026 An Khang Care</div>
+    </div>
+  </footer>
+
+  <script>
+    function applyJob(role) {
+      const name = prompt(`Ứng tuyển vị trí: ${role}\nVui lòng nhập Họ tên & Số điện thoại của bạn:`);
+      if (name) alert('Cảm ơn bạn đã ứng tuyển! Bộ phận Nhân sự sẽ liên hệ trong 24h.');
+    }
+  </script>
+</body>
+</html>

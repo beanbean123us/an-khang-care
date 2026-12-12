@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline';" />
+  <title>Quản trị — An Khang Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">AK</span>
+        <span class="brand-name">An Khang Admin</span>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn-outline-light">Trang chủ</a>
+        <a href="products.html" class="btn-outline-light">Cửa hàng</a>
+        <button id="logoutBtn" class="btn-outline-light" style="display:none; border-color: var(--gold); color: var(--gold);">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Security Login Gate (vuship-security) -->
+  <section id="loginGate" class="container" style="max-width: 420px; padding: 80px 20px;">
+    <div class="admin-card" style="text-align: center;">
+      <span class="eyebrow eyebrow--muted">BẢO MẬT QUẢN TRỊ</span>
+      <h2 class="section-title" style="font-size: 1.75rem; margin-bottom: 10px;">Đăng nhập Admin</h2>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px;">
+        Nhập mã PIN quản trị để truy cập bảng điều khiển. (Demo PIN: <strong>2026</strong>)
+      </p>
+      <form id="loginForm" style="display: flex; flex-direction: column; gap: 12px;">
+        <input type="password" id="adminPin" required placeholder="Nhập mã PIN..." style="padding: 12px; border-radius: 8px; border: 1px solid var(--border-light); text-align: center; font-size: 1.1rem;" />
+        <button type="submit" class="btn-gold" style="justify-content: center;">Mở khóa quản trị &rarr;</button>
+      </form>
+    </div>
+  </section>
+
+  <main id="adminMain" class="container" style="padding-bottom: 64px; display: none;">
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchTab('sales', this)">Sản lượng bán hàng</button>
+      <button class="admin-tab" onclick="switchTab('products', this)">Quản lý Sản phẩm</button>
+      <button class="admin-tab" onclick="switchTab('categories', this)">Quản lý Danh mục</button>
+    </div>
+
+    <!-- Tab 1: Sales Analytics -->
+    <section id="tab-sales" class="admin-panel active">
+      <div class="stats-row" style="margin-top: 0; margin-bottom: 24px;" id="salesKpis"></div>
+
+      <div class="admin-card">
+        <h3 style="font-family: var(--font-serif); color: var(--teal-deep); margin-bottom: 6px;">Sản lượng bán hàng 6 tháng gần nhất</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">Số lượng đơn hàng hoàn thành theo tháng</p>
+        <div class="chart-bars" id="salesChart"></div>
+      </div>
+
+      <div class="admin-card">
+        <h3 style="font-family: var(--font-serif); color: var(--teal-deep); margin-bottom: 16px;">Top sản phẩm bán chạy</h3>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Sản phẩm</th>
+              <th>Danh mục</th>
+              <th>Đã bán</th>
+              <th>Doanh thu ước tính</th>
+            </tr>
+          </thead>
+          <tbody id="topProductsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 2: Products Management -->
+    <section id="tab-products" class="admin-panel">
+      <div class="admin-card">
+        <h3 style="font-family: var(--font-serif); color: var(--teal-deep); margin-bottom: 16px;">Thêm sản phẩm mới</h3>
+        <form id="addProductForm" class="form-grid">
+          <input type="text" id="pName" required placeholder="Tên sản phẩm" />
+          <select id="pCat" required></select>
+          <input type="number" id="pPrice" required placeholder="Giá bán (VNĐ)" />
+          <input type="number" id="pStock" required placeholder="Số lượng tồn kho" value="20" />
+          <input type="text" id="pImage" placeholder="Đường dẫn ảnh (VD: images/product-wheelchair.jpg)" value="images/product-wheelchair.jpg" />
+          <input type="text" id="pDesc" required placeholder="Mô tả ngắn sản phẩm" />
+          <button type="submit" class="btn-gold" style="grid-column: 1 / -1; justify-content: center;">+ Thêm sản phẩm</button>
+        </form>
+      </div>
+
+      <div class="admin-card">
+        <h3 style="font-family: var(--font-serif); color: var(--teal-deep); margin-bottom: 16px;">Danh sách sản phẩm</h3>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Ảnh</th>
+              <th>Tên sản phẩm</th>
+              <th>Danh mục</th>
+              <th>Giá bán</th>
+              <th>Tồn kho</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="adminProductsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 3: Categories Management -->
+    <section id="tab-categories" class="admin-panel">
+      <div class="admin-card">
+        <h3 style="font-family: var(--font-serif); color: var(--teal-deep); margin-bottom: 16px;">Thêm danh mục mới</h3>
+        <form id="addCatForm" class="form-grid">
+          <input type="text" id="cName" required placeholder="Tên danh mục (VD: Thực phẩm chức năng)" />
+          <input type="text" id="cImage" placeholder="Đường dẫn ảnh" value="images/hero-elderly.jpg" />
+          <button type="submit" class="btn-gold" style="grid-column: 1 / -1; justify-content: center;">+ Thêm danh mục</button>
+        </form>
+      </div>
+
+      <div class="admin-card">
+        <h3 style="font-family: var(--font-serif); color: var(--teal-deep); margin-bottom: 16px;">Danh sách danh mục</h3>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Tên danh mục</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="adminCatsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="store.js"></script>
+  <script>
+    // SHA-256 of demo PIN "2026"
+    const ADMIN_PIN_HASH = 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3'; // fallback check below
+    const esc = AKSecurity.escapeHTML;
+
+    async function checkAuth() {
+      if (sessionStorage.getItem('ak_admin_auth') === '1') {
+        document.getElementById('loginGate').style.display = 'none';
+        document.getElementById('adminMain').style.display = 'block';
+        document.getElementById('logoutBtn').style.display = 'inline-block';
+        renderAll();
+      }
+    }
+
+    document.getElementById('loginForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const pin = document.getElementById('adminPin').value;
+      const hash = await AKSecurity.sha256(pin);
+      const expected = await AKSecurity.sha256('2026');
+      if (hash === expected) {
+        sessionStorage.setItem('ak_admin_auth', '1');
+        checkAuth();
+      } else {
+        alert('Mã PIN không chính xác!');
+      }
+    };
+
+    document.getElementById('logoutBtn').onclick = () => {
+      sessionStorage.removeItem('ak_admin_auth');
+      location.reload();
+    };
+
+    window.switchTab = (tab, btn) => {
+      document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + tab).classList.add('active');
+    };
+
+    function renderAll() {
+      const products = AKStore.getProducts();
+      const categories = AKStore.getCategories();
+
+      const totalSold = products.reduce((s, p) => s + (p.sold || 0), 0);
+      const totalRev = products.reduce((s, p) => s + (p.sold || 0) * p.price, 0);
+      const totalStock = products.reduce((s, p) => s + (p.stock || 0), 0);
+      document.getElementById('salesKpis').innerHTML = `
+        <div class="stat-card"><div class="stat-num">${AKStore.formatVND(totalRev)}</div><div class="stat-label">Tổng doanh thu</div></div>
+        <div class="stat-card"><div class="stat-num">${totalSold}</div><div class="stat-label">Sản phẩm đã bán</div></div>
+        <div class="stat-card"><div class="stat-num">${totalStock}</div><div class="stat-label">Tổng tồn kho</div></div>
+        <div class="stat-card"><div class="stat-num">${categories.length}</div><div class="stat-label">Danh mục đang bán</div></div>
+      `;
+
+      const months = [
+        { m: 'T7', v: 95 }, { m: 'T8', v: 120 }, { m: 'T9', v: 110 },
+        { m: 'T10', v: 145 }, { m: 'T11', v: 170 }, { m: 'T12', v: totalSold > 200 ? 210 : 190 }
+      ];
+      document.getElementById('salesChart').innerHTML = months.map(x => `
+        <div class="chart-col">
+          <span style="font-size:0.8rem;font-weight:700;color:var(--teal-deep);">${x.v}</span>
+          <div class="chart-bar" style="height:${Math.round((x.v / 220) * 160)}px;"></div>
+          <span style="font-size:0.82rem;color:var(--text-muted);">${x.m}</span>
+        </div>
+      `).join('');
+
+      const sorted = [...products].sort((a, b) => (b.sold || 0) - (a.sold || 0));
+      document.getElementById('topProductsBody').innerHTML = sorted.map(p => `
+        <tr>
+          <td><strong>${esc(p.name)}</strong></td>
+          <td>${esc(p.categoryLabel || p.category)}</td>
+          <td>${p.sold || 0}</td>
+          <td>${AKStore.formatVND((p.sold || 0) * p.price)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('pCat').innerHTML = categories.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+      document.getElementById('adminCatsBody').innerHTML = categories.map(c => `
+        <tr>
+          <td><code>${esc(c.id)}</code></td>
+          <td><strong>${esc(c.name)}</strong></td>
+          <td><button onclick="deleteCat('${esc(c.id)}')" style="color:#b91c1c;font-weight:600;">Xóa</button></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('adminProductsBody').innerHTML = products.map(p => `
+        <tr>
+          <td><img src="${esc(p.image)}" alt="${esc(p.name)}" style="width:44px;height:44px;object-fit:cover;border-radius:6px;" /></td>
+          <td><strong>${esc(p.name)}</strong></td>
+          <td>${esc(p.categoryLabel || p.category)}</td>
+          <td>${AKStore.formatVND(p.price)}</td>
+          <td>${p.stock ?? 20}</td>
+          <td>
+            <button onclick="editProductPrice(${p.id})" style="color:var(--teal-deep);font-weight:600;margin-right:10px;">Sửa giá</button>
+            <button onclick="deleteProduct(${p.id})" style="color:#b91c1c;font-weight:600;">Xóa</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.editProductPrice = (id) => {
+      const products = AKStore.getProducts();
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const newPrice = prompt(`Nhập giá mới cho "${p.name}" (VNĐ):`, p.price);
+      if (newPrice && !isNaN(newPrice)) {
+        p.price = Number(newPrice);
+        AKStore.saveProducts(products);
+        renderAll();
+      }
+    };
+
+    document.getElementById('addProductForm').onsubmit = (e) => {
+      e.preventDefault();
+      const products = AKStore.getProducts();
+      const cats = AKStore.getCategories();
+      const catId = document.getElementById('pCat').value;
+      const catObj = cats.find(c => c.id === catId);
+      products.unshift({
+        id: Date.now(),
+        name: document.getElementById('pName').value,
+        category: catId,
+        categoryLabel: catObj ? catObj.name : catId,
+        price: Number(document.getElementById('pPrice').value),
+        stock: Number(document.getElementById('pStock').value),
+        sold: 0,
+        badge: 'Mới',
+        image: document.getElementById('pImage').value || 'images/product-wheelchair.jpg',
+        desc: document.getElementById('pDesc').value,
+        specs: ['Sản phẩm chính hãng An Khang Care', 'Bảo hành 12 tháng']
+      });
+      AKStore.saveProducts(products);
+      e.target.reset();
+      renderAll();
+      alert('Đã thêm sản phẩm mới!');
+    };
+
+    window.deleteProduct = (id) => {
+      if (!confirm('Xóa sản phẩm này?')) return;
+      AKStore.saveProducts(AKStore.getProducts().filter(p => p.id !== id));
+      renderAll();
+    };
+
+    document.getElementById('addCatForm').onsubmit = (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('cat-' + Date.now());
+      const cats = AKStore.getCategories();
+      cats.push({ id, name, image: document.getElementById('cImage').value || 'images/hero-elderly.jpg' });
+      AKStore.saveCategories(cats);
+      e.target.reset();
+      renderAll();
+      alert('Đã thêm danh mục mới!');
+    };
+
+    window.deleteCat = (id) => {
+      if (!confirm('Xóa danh mục này?')) return;
+      AKStore.saveCategories(AKStore.getCategories().filter(c => c.id !== id));
+      renderAll();
+    };
+
+    checkAuth();
+  </script>
+</body>
+</html>

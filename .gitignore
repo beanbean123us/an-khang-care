@@ -1,0 +1,8 @@
+# Vuship Security — Protect secrets & local config
+.env
+.env.*
+*.key
+*.pem
+security/
+node_modules/
+.DS_Store
